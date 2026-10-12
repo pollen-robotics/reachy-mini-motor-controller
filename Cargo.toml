@@ -7,13 +7,31 @@ license = "Apache-2.0"
 [lib]
 crate-type = ["cdylib", "lib"]
 
+[features]
+default = ["python"]
+# Python bindings and the control loop. Disable for pure-Rust users of the
+# serial controller: `default-features = false`.
+python = ["dep:pyo3", "dep:pyo3-log", "dep:pyo3-stub-gen", "dep:tokio"]
+
 [dependencies]
 env_logger = "0.11.8"
 log = "0.4.27"
-pyo3 = "0.26.0"
-pyo3-log = "0.13.1"
-pyo3-stub-gen = "0.16.1"
+pyo3 = { version = "0.26.0", optional = true }
+pyo3-log = { version = "0.13.1", optional = true }
+pyo3-stub-gen = { version = "0.16.1", optional = true }
 rustypot = "1.4.2"
 serialport = { version = "4.7.2", default-features = false }
-tokio = { version = "1.46.1", features = ["full"] }
+tokio = { version = "1.46.1", features = ["full"], optional = true }
 clap = { version = "4", features = ["derive"] }
+
+[[bin]]
+name = "loop_bench"
+required-features = ["python"]
+
+[[bin]]
+name = "overhead_bench"
+required-features = ["python"]
+
+[[bin]]
+name = "stub_gen"
+required-features = ["python"]
